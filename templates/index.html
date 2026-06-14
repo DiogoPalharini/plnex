@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca Semântica — Word2Vec vs Transformers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Aplicação de página única (SPA): comparação Word2Vec x Transformers. -->
+    <header class="cabecalho">
+        <h1>🛰️ Busca Semântica de Imagens</h1>
+        <p class="subtitulo">
+            Sensoriamento remoto &middot; <strong>Word2Vec</strong> (Gensim)
+            vs <strong>Transformers</strong> (Sentence Transformers)
+        </p>
+    </header>
+
+    <main class="conteudo">
+        <!-- Busca -->
+        <section class="busca">
+            <form id="form-busca" autocomplete="off">
+                <input
+                    type="text"
+                    id="campo-consulta"
+                    placeholder="Ex.: quero ver fotos de vegetação"
+                    aria-label="Consulta"
+                >
+                <button type="submit" id="botao-buscar">Pesquisar</button>
+            </form>
+
+            <div class="exemplos">
+                <span>Exemplos:</span>
+                <button class="chip" type="button">Quantas imagens existem?</button>
+                <button class="chip" type="button">quero ver fotos de vegetação</button>
+                <button class="chip" type="button">registros de corpos d'água</button>
+                <button class="chip" type="button">quero ver fotos de droni</button>
+                <button class="chip" type="button">liste imagems de agua</button>
+            </div>
+        </section>
+
+        <p id="status" class="status" hidden></p>
+
+        <!-- Interpretação (PLN) + resposta final -->
+        <section id="painel-interpretacao" class="painel" hidden>
+            <h2>Consulta interpretada</h2>
+            <div class="grade-info">
+                <div class="info">
+                    <span class="rotulo">Tokens normalizados (PLN)</span>
+                    <span id="info-tokens" class="valor">—</span>
+                </div>
+                <div class="info">
+                    <span class="rotulo">Intenção final</span>
+                    <span id="info-intencao-final" class="valor">—</span>
+                </div>
+                <div class="info">
+                    <span class="rotulo">Técnica utilizada</span>
+                    <span id="info-metodo-final" class="valor">—</span>
+                </div>
+            </div>
+            <p id="resposta" class="resposta"></p>
+        </section>
+
+        <!-- Comparação entre as duas abordagens -->
+        <section id="painel-comparacao" class="painel" hidden>
+            <h2>Comparação entre métodos</h2>
+            <div class="comparacao">
+                <!-- Word2Vec -->
+                <article class="metodo" id="card-word2vec">
+                    <header>
+                        <h3>🧮 Word2Vec</h3>
+                        <span class="tag">Gensim</span>
+                    </header>
+                    <ul class="metricas">
+                        <li><span>Intenção</span><b id="w2v-intencao">—</b></li>
+                        <li><span>Similaridade</span><b id="w2v-similaridade">—</b></li>
+                        <li><span>Tempo</span><b id="w2v-tempo">—</b></li>
+                        <li><span>Dimensões</span><b id="w2v-dim">—</b></li>
+                    </ul>
+                    <div class="embedding">
+                        <span class="rotulo">Embedding (8 primeiros valores)</span>
+                        <code id="w2v-embedding">—</code>
+                    </div>
+                </article>
+
+                <!-- Transformer -->
+                <article class="metodo" id="card-transformer">
+                    <header>
+                        <h3>🤖 Transformers</h3>
+                        <span class="tag">all-MiniLM-L6-v2</span>
+                    </header>
+                    <ul class="metricas">
+                        <li><span>Intenção</span><b id="tr-intencao">—</b></li>
+                        <li><span>Similaridade</span><b id="tr-similaridade">—</b></li>
+                        <li><span>Tempo</span><b id="tr-tempo">—</b></li>
+                        <li><span>Dimensões</span><b id="tr-dim">—</b></li>
+                    </ul>
+                    <div class="embedding">
+                        <span class="rotulo">Embedding (8 primeiros valores)</span>
+                        <code id="tr-embedding">—</code>
+                    </div>
+                    <p id="tr-indisponivel" class="indisponivel" hidden></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Resultados (imagens) -->
+        <section id="painel-imagens" class="painel" hidden>
+            <h2>Imagens encontradas (<span id="contador-imagens">0</span>)</h2>
+            <div id="grade-imagens" class="grade-imagens"></div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Projeto acadêmico de PLN &middot; Flask + Pandas + NLTK + Gensim +
+           Sentence Transformers</p>
+    </footer>
+
+    <!-- Lightbox: abre a imagem em tamanho grande ao clicar numa miniatura -->
+    <div id="modal" class="modal" hidden>
+        <div class="modal-conteudo">
+            <button id="modal-fechar" class="modal-fechar" aria-label="Fechar">&times;</button>
+            <img id="modal-img" src="" alt="">
+            <div id="modal-legenda" class="modal-legenda"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

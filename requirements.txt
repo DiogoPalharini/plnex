@@ -1,0 +1,15 @@
+# Núcleo da aplicação web e dados
+flask>=3.0
+pandas>=2.0
+
+# Processamento de Linguagem Natural
+nltk>=3.8
+
+# Abordagem 1 — Word2Vec
+gensim>=4.3
+
+# Abordagem 2 — Transformers / LLM (puxa transformers + torch + huggingface_hub)
+sentence-transformers>=2.2
+
+# numpy é dependência transitiva (pandas/gensim/torch); listado por clareza
+numpy>=1.24
